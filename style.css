@@ -1,0 +1,675 @@
+/*
+    AURURAH
+    ARCHIVE OF THE UNSEEN
+    MASTER STYLESHEET
+*/
+
+:root{
+
+    /* COLORS */
+
+    --bg:#080001;
+    --blood:#7B000A;
+    --blood-dark:#4B0000;
+    --crimson:#B11226;
+    --gold:#D4A15A;
+    --ivory:#F0E1C3;
+
+    /* MOTION */
+
+    --cinematic:cubic-bezier(0.22,1,0.36,1);
+    --transition-speed:1100ms;
+}
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    user-select:none;
+
+    outline:none;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    background:var(--bg);
+    color:var(--ivory);
+
+    font-family:'Inter',sans-serif;
+}
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+.hero{
+    position:relative;
+
+    width:100vw;
+    height:100vh;
+
+    overflow:hidden;
+
+    z-index:10;
+}
+
+.hero-video{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    filter:
+        blur(4px)
+        brightness(.45)
+        saturate(1.3);
+
+    transform:scale(1.05);
+
+    transition:
+        filter 1s var(--cinematic),
+        transform 1s var(--cinematic);
+}
+
+body.menu-open .hero-video{
+    filter:
+        blur(15px)
+        brightness(.2);
+
+    transform:scale(1.1);
+}
+
+/* ==========================================================
+   ATMOSPHERIC OVERLAY
+========================================================== */
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.15),
+            rgba(35,0,0,.15),
+            rgba(8,0,1,.92)
+        );
+}
+
+.hero-overlay::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(177,18,38,.18),
+            transparent 70%
+        );
+
+    filter:blur(80px);
+
+    animation:
+        ambientFog 12s ease-in-out infinite;
+
+    pointer-events:none;
+}
+
+/* ==========================================================
+   LOGO SYSTEM
+========================================================== */
+
+.logo-wrapper{
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    text-align:center;
+
+    z-index:9000;
+
+    transition:
+        top var(--transition-speed) var(--cinematic),
+        transform var(--transition-speed) var(--cinematic);
+
+    pointer-events:auto;
+}
+
+/* RED FOG AROUND LOGO */
+
+.logo-wrapper::before{
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:1000px;
+    height:1000px;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(177,18,38,.22) 0%,
+            rgba(177,18,38,.10) 30%,
+            rgba(177,18,38,.04) 55%,
+            transparent 80%
+        );
+
+    filter:blur(100px);
+
+    animation:
+        fogPulse 8s ease-in-out infinite;
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+/* LOGO PUSHES DOWN WHEN MENU OPENS */
+
+body.menu-open .logo-wrapper{
+    top:88vh;
+
+    transform:
+        translate(-50%,-50%)
+        scale(.40);
+}
+
+.logo{
+    font-family:'Gloock',serif;
+
+    font-size:
+        clamp(
+            5rem,
+            13vw,
+            15rem
+        );
+
+    letter-spacing:.15em;
+
+    line-height:1;
+
+    color:var(--gold);
+
+    margin-bottom:.5rem;
+
+    text-shadow:
+        0 0 20px rgba(212,161,90,.15),
+        0 0 50px rgba(177,18,38,.25),
+        0 0 120px rgba(177,18,38,.15);
+}
+
+/* ==========================================================
+   SUBTITLE
+========================================================== */
+
+.hero-subtitle{
+
+    margin-top:1.4rem;
+
+    font-size:.85rem;
+
+    letter-spacing:.55em;
+
+    text-transform:uppercase;
+
+    color:rgba(240,225,195,.28);
+
+    cursor:default;
+
+    transition:
+        color .6s ease,
+        text-shadow .6s ease,
+        opacity .6s ease;
+}
+
+.hero-subtitle:hover{
+
+    color:rgba(240,225,195,.95);
+
+    text-shadow:
+        0 0 8px rgba(240,225,195,.4),
+        0 0 20px rgba(212,161,90,.55),
+        0 0 45px rgba(177,18,38,.5);
+}
+
+body.menu-open .hero-subtitle{
+    opacity:0;
+}
+
+/* ==========================================================
+   SPIRAL
+========================================================== */
+
+.site-header{
+    position:fixed;
+
+    top:2.5rem;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:10000;
+}
+
+.menu-toggle{
+    width:64px;
+    height:64px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:none;
+    border:none;
+
+    cursor:pointer;
+
+    transition:
+        transform .6s var(--cinematic);
+}
+
+.menu-toggle:hover{
+    transform:scale(1.1);
+}
+
+body.menu-open .menu-toggle{
+    transform:rotate(180deg);
+}
+
+.spiral{
+    position:relative;
+
+    width:44px;
+    height:44px;
+}
+
+.spiral span{
+    position:absolute;
+
+    border:
+        1.5px solid
+        var(--crimson);
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 15px rgba(177,18,38,.4);
+
+    transition:
+        all .5s var(--cinematic);
+}
+
+.spiral span:nth-child(1){
+    width:44px;
+    height:44px;
+}
+
+.spiral span:nth-child(2){
+    width:28px;
+    height:28px;
+
+    top:8px;
+    left:8px;
+}
+
+.spiral span:nth-child(3){
+    width:14px;
+    height:14px;
+
+    top:15px;
+    left:15px;
+}
+
+.menu-toggle:hover .spiral span{
+    border-color:var(--gold);
+
+    box-shadow:
+        0 0 20px rgba(212,161,90,.5);
+}
+
+/* ==========================================================
+   MENU
+========================================================== */
+
+.menu-overlay{
+    position:fixed;
+    inset:0;
+
+    background:
+        rgba(8,0,1,.97);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    z-index:8000;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    transform:translateY(-100%);
+
+    transition:
+        transform 1s var(--cinematic);
+}
+
+.menu-overlay.active{
+    transform:translateY(0);
+}
+
+.menu-nav{
+    display:flex;
+    flex-direction:column;
+
+    gap:2.2rem;
+
+    align-items:center;
+
+    margin-top:-5vh;
+}
+
+.menu-link{
+    position:relative;
+
+    text-decoration:none;
+
+    font-size:
+        clamp(
+            2rem,
+            5vw,
+            3.5rem
+        );
+
+    font-weight:300;
+
+    letter-spacing:.2em;
+
+    color:var(--ivory);
+
+    transition:
+        color .4s ease,
+        transform .4s ease;
+}
+
+.menu-link::after{
+    content:"";
+
+    position:absolute;
+
+    bottom:-5px;
+    left:50%;
+
+    width:0;
+    height:1px;
+
+    background:var(--gold);
+
+    transform:translateX(-50%);
+
+    transition:
+        all .4s var(--cinematic);
+}
+
+.menu-link:hover{
+    color:var(--gold);
+
+    transform:translateY(-5px);
+}
+
+.menu-link:hover::after{
+    width:60%;
+}
+
+/* ==========================================================
+   DISCLAIMER
+========================================================== */
+
+.disclaimer-overlay{
+    position:fixed;
+    inset:0;
+
+    background:var(--bg);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:20000;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.disclaimer-content{
+    max-width:600px;
+
+    padding:2rem;
+
+    text-align:center;
+}
+
+.disclaimer-title{
+    font-family:'Gloock',serif;
+
+    font-size:
+        clamp(
+            3rem,
+            10vw,
+            6rem
+        );
+
+    color:var(--gold);
+
+    letter-spacing:.1em;
+
+    margin-bottom:2rem;
+}
+
+.disclaimer-text{
+    font-size:1rem;
+
+    line-height:2;
+
+    letter-spacing:.1em;
+
+    color:
+        rgba(
+            240,
+            225,
+            195,
+            .75
+        );
+
+    margin-bottom:3.5rem;
+}
+
+.enter-button{
+    background:transparent;
+
+    border:
+        1px solid
+        rgba(
+            177,
+            18,
+            38,
+            .5
+        );
+
+    color:var(--ivory);
+
+    padding:
+        1.2rem
+        4rem;
+
+    font-size:.9rem;
+
+    letter-spacing:.4em;
+
+    cursor:pointer;
+
+    transition:
+        all .5s var(--cinematic);
+}
+
+.enter-button:hover{
+    background:
+        rgba(
+            177,
+            18,
+            38,
+            .15
+        );
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+
+    box-shadow:
+        0 0 30px rgba(177,18,38,.2);
+}
+/* ==========================================================
+   ARCHIVE ACCESS
+========================================================== */
+
+.archive-access{
+    position:fixed;
+
+    right:3rem;
+    bottom:2.5rem;
+
+    z-index:11000;
+
+    cursor:pointer;
+
+    font-size:.9rem;
+
+    letter-spacing:.12em;
+
+    color:rgba(240,225,195,.45);
+
+    transition:
+        color .4s ease,
+        transform .4s ease,
+        text-shadow .4s ease;
+}
+
+.archive-access:hover{
+
+    color:var(--gold);
+
+    transform:translateX(4px);
+
+    text-shadow:
+        0 0 10px rgba(212,161,90,.4),
+        0 0 20px rgba(177,18,38,.25);
+}
+
+body.menu-open .archive-access{
+    opacity:1;
+}
+/* ==========================================================
+   ANIMATIONS
+========================================================== */
+
+@keyframes fogPulse{
+
+    0%{
+        transform:
+            translate(-50%,-50%)
+            scale(1);
+    }
+
+    50%{
+        transform:
+            translate(-50%,-50%)
+            scale(1.12);
+    }
+
+    100%{
+        transform:
+            translate(-50%,-50%)
+            scale(1);
+    }
+}
+
+@keyframes ambientFog{
+
+    0%{
+        opacity:.45;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:.85;
+        transform:scale(1.08);
+    }
+
+    100%{
+        opacity:.45;
+        transform:scale(1);
+    }
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width:768px){
+
+    .logo{
+        font-size:
+            clamp(
+                3.5rem,
+                15vw,
+                5rem
+            );
+    }
+
+    .menu-link{
+        font-size:2rem;
+    }
+
+    body.menu-open .logo-wrapper{
+        top:90vh;
+
+        transform:
+            translate(-50%,-50%)
+            scale(.5);
+    }
+
+    .site-header{
+        top:1.5rem;
+    }
+}
